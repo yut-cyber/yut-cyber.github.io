@@ -1981,5 +1981,18 @@ html[data-theme=dark]{--muted:#c3d2c5}
 /* 联系区上方空白收紧 */
 #contact.section{padding-top:44px!important}
 </style>
+
+<style id="v7-fix2-20261209">
+.album-sequence .gallery-grid{gap:26px!important}
+.album-sequence .life-frame{position:relative}
+.album-sequence .life-frame[data-key=lake]{z-index:2}
+.album-sequence .life-frame[data-key=fun]{z-index:5}
+.album-sequence .life-frame[data-key=music]{z-index:3}
+.album-sequence .life-frame[data-key=sunset]{z-index:6}
+.album-sequence .life-frame:hover,.album-sequence .life-frame:focus-within{z-index:20!important}
+.album-sequence .life-frame figcaption{position:relative;z-index:4;background:var(--paper);padding-left:8px!important}
+.foot-atlas-frame{width:min(100%,460px)!important;height:auto!important;max-height:none!important}
+@media(max-width:900px){.foot-atlas-frame{width:min(100%,400px)!important}}
+</style>
 </body>
 </html>
