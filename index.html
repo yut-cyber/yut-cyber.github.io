@@ -2005,5 +2005,13 @@ html[data-theme=dark]{--muted:#c3d2c5}
 .foot-map{display:flex;flex-direction:column;align-items:center}
 .foot-map-top,.foot-map-bottom{width:100%}
 </style>
+
+<style id="v7-fix4-20261209">
+/* 足迹区：地图高度留足钉住区余量，保证滚动缩放联动在 100% 比例下触发 */
+.atlas-sequence{--atlas-map-h:clamp(230px,calc(100svh - 345px),470px)}
+@media(max-height:820px){.atlas-sequence{--atlas-map-h:clamp(200px,calc(100svh - 335px),420px)}}
+@media(max-width:900px){.atlas-sequence{--atlas-map-h:clamp(195px,calc(100svh - 350px),410px)}}
+@media(max-width:600px){.atlas-sequence{--atlas-map-h:clamp(165px,calc(100svh - 375px),340px)}}
+</style>
 </body>
 </html>
