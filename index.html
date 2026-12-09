@@ -1994,5 +1994,16 @@ html[data-theme=dark]{--muted:#c3d2c5}
 .foot-atlas-frame{width:min(100%,460px)!important;height:auto!important;max-height:none!important}
 @media(max-width:900px){.foot-atlas-frame{width:min(100%,400px)!important}}
 </style>
+
+<style id="v7-fix3-20261209">
+/* 足迹区 100% 比例适配：恢复高度驱动尺寸，地图随视口高自适应并居中 */
+.foot-atlas-frame{width:auto!important;height:var(--atlas-map-h)!important;max-height:none!important;max-width:100%!important;margin-inline:auto}
+.atlas-sequence{--atlas-map-h:clamp(250px,calc(100svh - 295px),540px)}
+@media(max-height:820px){.atlas-sequence{--atlas-map-h:clamp(210px,calc(100svh - 300px),440px)}}
+@media(max-width:900px){.atlas-sequence{--atlas-map-h:clamp(200px,calc(100svh - 330px),430px)}}
+@media(max-width:600px){.atlas-sequence{--atlas-map-h:clamp(170px,calc(100svh - 360px),360px)}}
+.foot-map{display:flex;flex-direction:column;align-items:center}
+.foot-map-top,.foot-map-bottom{width:100%}
+</style>
 </body>
 </html>
