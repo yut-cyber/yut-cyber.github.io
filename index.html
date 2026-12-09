@@ -1843,7 +1843,7 @@ html[data-motion=off] .lab-routing .routing-live path{stroke-dashoffset:0}
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
   const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
   const centerX=(minX+maxX)/2,centerY=(minY+maxY)/2;
-  const z=clamp(Math.min(1.75,.79/(maxX-minX+.15),.78/(maxY-minY+.16)),1,1.75);
+  const z=clamp(Math.min(1.62,.83/(maxX-minX+.15),.82/(maxY-minY+.16)),1,1.62);
   return [clamp((.5-centerX)*z,-(z-1)/2,(z-1)/2),clamp((.5-centerY)*z,-(z-1)/2,(z-1)/2),z];
  });
 
@@ -2012,6 +2012,12 @@ html[data-theme=dark]{--muted:#c3d2c5}
 @media(max-height:820px){.atlas-sequence{--atlas-map-h:clamp(200px,calc(100svh - 335px),420px)}}
 @media(max-width:900px){.atlas-sequence{--atlas-map-h:clamp(195px,calc(100svh - 350px),410px)}}
 @media(max-width:600px){.atlas-sequence{--atlas-map-h:clamp(165px,calc(100svh - 375px),340px)}}
+</style>
+
+<style id="v7-fix5-20261209">
+.foot-point[data-place="呼和浩特"] span,.foot-point[data-place="锡林郭勒"] span{width:64px!important;height:26px!important;border-radius:999px!important}
+.foot-point[data-place="石家庄"] span{width:52px!important;height:24px!important;border-radius:999px!important}
+.foot-point[data-place="广州"] span,.foot-point[data-place="阿坝"] span{transform:translate(-4px,0)}
 </style>
 </body>
 </html>
