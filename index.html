@@ -1798,7 +1798,7 @@ html[data-motion=off] .lab-routing .routing-live path{stroke-dashoffset:0}
   return [clamp(x,hw,W-hw),clamp(y,hh,H-hh),r,s];
  }
  function poseAt(points,p){
-  const stops=[0,.12,.38,.58,.72];
+  const stops=[0,.10,.32,.48,.60];
   let i=0;while(i<stops.length-2&&p>stops[i+1])i++;
   const t=smooth(clamp((p-stops[i])/(stops[i+1]-stops[i])));
   return points[i].map((v,k)=>mix(v,points[i+1][k],t));
@@ -1831,7 +1831,7 @@ html[data-motion=off] .lab-routing .routing-live path{stroke-dashoffset:0}
    el.style.setProperty('--album-z',String(5-i));
    el.style.setProperty('--album-shadow',`0 ${Math.round(12+18*(1-p))}px ${Math.round(28+20*(1-p))}px rgba(32,46,37,${(.13+.16*(1-p)).toFixed(2)})`);
   });
-  const phase=p<.19?0:p<.72?1:2;
+  const phase=p<.16?0:p<.60?1:2;
   no.textContent=['01 / 03','02 / 03','03 / 03'][phase];
   word.textContent=['记忆叠放','照片散开','归入相册'][phase];
   rail.style.width=(p*100).toFixed(2)+'%';
@@ -2050,6 +2050,10 @@ html[data-theme=dark] .foot-point.is-dot.region-active em,html[data-theme=dark] 
 <style id="v7-fix7-20261209">
 /* 相册摆正后停留：加长滚动行程，配合 pose 提前到达终点，摆正画面定住一段再离开 */
 .album-sequence.is-cinematic .album-scroll-distance{height:clamp(620px,132svh,1180px)}
+</style>
+
+<style id="v7-fix8-20261209">
+.album-sequence.is-cinematic .album-scroll-distance{height:clamp(760px,165svh,1500px)}
 </style>
 </body>
 </html>
