@@ -1798,7 +1798,7 @@ html[data-motion=off] .lab-routing .routing-live path{stroke-dashoffset:0}
   return [clamp(x,hw,W-hw),clamp(y,hh,H-hh),r,s];
  }
  function poseAt(points,p){
-  const stops=[0,.16,.49,.78,1];
+  const stops=[0,.12,.38,.58,.72];
   let i=0;while(i<stops.length-2&&p>stops[i+1])i++;
   const t=smooth(clamp((p-stops[i])/(stops[i+1]-stops[i])));
   return points[i].map((v,k)=>mix(v,points[i+1][k],t));
@@ -2045,6 +2045,11 @@ html[data-theme=dark] .foot-point.is-dot.region-active em,html[data-theme=dark] 
 <style id="v7-fix6-badge">
 .atlas-corner{bottom:auto;top:6px}
 @media(max-width:600px){.atlas-corner{padding:3px 5px}.atlas-corner span{font-size:6px}.atlas-corner strong{font-size:13px}}
+</style>
+
+<style id="v7-fix7-20261209">
+/* 相册摆正后停留：加长滚动行程，配合 pose 提前到达终点，摆正画面定住一段再离开 */
+.album-sequence.is-cinematic .album-scroll-distance{height:clamp(620px,132svh,1180px)}
 </style>
 </body>
 </html>
