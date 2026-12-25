@@ -393,6 +393,16 @@ html[data-motion=on] .foot-chip{transition:background .18s,color .18s,border-col
 }
 @media(prefers-reduced-motion:reduce){.foot-point span,.foot-story{animation:none!important}.foot-chip{transition:none!important}}
 @media print{.foot-card{box-shadow:none;break-inside:avoid}.foot-album-link{display:none}.foot-point span{animation:none!important}}
+
+/* Animated background waves in Research feature art */
+.feature-wave{transform-box:fill-box;transform-origin:center}
+html[data-motion=on] .feature-wave-main{animation:ty-feature-wave 5.2s ease-in-out infinite alternate}
+html[data-motion=on] .feature-wave-warm{animation:ty-feature-wave 6.8s ease-in-out -2.1s infinite alternate-reverse}
+html[data-motion=on] .feature-wave-soft{animation:ty-feature-wave 8.4s ease-in-out -4s infinite alternate}
+html[data-motion=on] .feature-wave-dot{animation:ty-feature-dot 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes ty-feature-wave{0%{transform:translateY(-3px)}50%{transform:translateY(2px)}100%{transform:translateY(5px)}}
+@keyframes ty-feature-dot{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.7);opacity:1}}
+@media (prefers-reduced-motion:reduce){.feature-wave,.feature-wave-dot{animation:none!important}}
 </style>
 <meta content="profile" property="og:type"/>
 <meta content="田宇 Tian Yu · 在读，在路上" property="og:title"/>
@@ -1285,11 +1295,11 @@ html[data-motion=off] .lab-routing .routing-live path{stroke-dashoffset:0}
 <defs><pattern height="24" id="rg" patternunits="userSpaceOnUse" width="24"><path d="M24 0H0V24" fill="none" opacity=".15" stroke="currentColor" stroke-width=".5"></path></pattern></defs>
 <rect fill="url(#rg)" height="155" width="520"></rect>
 <g fill="none" stroke-linecap="round">
-<path d="M-20 91 Q-5 91 5 87T30 96 55 70 80 113 105 49 130 120 155 64 180 100 205 77 230 88 255 92 280 75 305 104 330 58 355 120 380 79 405 100 430 87 455 91 480 88 540 91" opacity=".75" stroke="currentColor" stroke-width="2.1"></path>
-<path d="M-20 108Q15 108 30 105T55 114 80 100 105 116 130 91 155 113 180 99 205 111 230 103 255 110 280 101 305 117 330 96 355 117 380 105 405 112 430 105 455 109 540 108" opacity=".8" stroke="#b96b4e" stroke-width="1.7"></path>
-<path d="M-20 72Q15 72 30 70T55 77 80 60 105 80 130 52 155 77 180 66 205 73 230 67 255 73 280 60 305 81 330 62 355 79 380 69 405 72 430 68 455 73 540 72" opacity=".38" stroke="currentColor" stroke-width="1.1"></path>
+<path class="feature-wave feature-wave-main" d="M-20 91 Q-5 91 5 87T30 96 55 70 80 113 105 49 130 120 155 64 180 100 205 77 230 88 255 92 280 75 305 104 330 58 355 120 380 79 405 100 430 87 455 91 480 88 540 91" opacity=".75" stroke="currentColor" stroke-width="2.1"></path>
+<path class="feature-wave feature-wave-warm" d="M-20 108Q15 108 30 105T55 114 80 100 105 116 130 91 155 113 180 99 205 111 230 103 255 110 280 101 305 117 330 96 355 117 380 105 405 112 430 105 455 109 540 108" opacity=".8" stroke="#b96b4e" stroke-width="1.7"></path>
+<path class="feature-wave feature-wave-soft" d="M-20 72Q15 72 30 70T55 77 80 60 105 80 130 52 155 77 180 66 205 73 230 67 255 73 280 60 305 81 330 62 355 79 380 69 405 72 430 68 455 73 540 72" opacity=".38" stroke="currentColor" stroke-width="1.1"></path>
 </g>
-<circle cx="355" cy="120" fill="#b96b4e" r="3"></circle>
+<circle class="feature-wave-dot" cx="355" cy="120" fill="#b96b4e" r="3"></circle>
 </svg>
 </div>
 <div class="feature-body"><span class="status"><i class="dot"></i>硕士研究课题 · 进行中</span><h3>音乐源分离</h3><p>尝试从混合音乐中分离人声、贝斯、鼓及其他音源，围绕频带划分、循环神经网络和半监督学习开展研究与实验。</p><div class="tag-list"><span class="tag">Band-Split RNN</span><span class="tag">MUSDB18-HQ</span><span class="tag">音频信号处理</span></div></div>
