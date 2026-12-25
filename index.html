@@ -396,11 +396,11 @@ html[data-motion=on] .foot-chip{transition:background .18s,color .18s,border-col
 
 /* Animated background waves in Research feature art */
 .feature-wave{transform-box:fill-box;transform-origin:center}
-html[data-motion=on] .feature-wave-main{animation:ty-feature-wave 5.2s ease-in-out infinite alternate}
-html[data-motion=on] .feature-wave-warm{animation:ty-feature-wave 6.8s ease-in-out -2.1s infinite alternate-reverse}
-html[data-motion=on] .feature-wave-soft{animation:ty-feature-wave 8.4s ease-in-out -4s infinite alternate}
+html[data-motion=on] .feature-wave-main{animation:ty-feature-wave 3.6s ease-in-out infinite alternate}
+html[data-motion=on] .feature-wave-warm{animation:ty-feature-wave 4.6s ease-in-out -2.1s infinite alternate-reverse}
+html[data-motion=on] .feature-wave-soft{animation:ty-feature-wave 5.8s ease-in-out -4s infinite alternate}
 html[data-motion=on] .feature-wave-dot{animation:ty-feature-dot 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-@keyframes ty-feature-wave{0%{transform:translateY(-3px)}50%{transform:translateY(2px)}100%{transform:translateY(5px)}}
+@keyframes ty-feature-wave{0%{transform:translateY(-11px) scaleY(.82)}50%{transform:translateY(0) scaleY(1.05)}100%{transform:translateY(13px) scaleY(1.28)}}
 @keyframes ty-feature-dot{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.7);opacity:1}}
 @media (prefers-reduced-motion:reduce){.feature-wave,.feature-wave-dot{animation:none!important}}
 </style>
